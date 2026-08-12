@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZenFocus - Offline Digital Detox & Attention Protection</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- MOBILE APP FRAME CONTAINER -->
+  <div class="app-frame">
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        </div>
+        <div class="brand-title">ZenFocus</div>
+      </div>
+
+      <div class="streak-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+        <span id="streak-count-text">5 Days</span>
+      </div>
+    </header>
+
+    <!-- CONTENT SCROLL VIEW -->
+    <main class="content-scroll">
+
+      <!-- TAB 1: HOME (TIMER & QUICK CONTROLS) -->
+      <section id="tab-home" class="tab-view active">
+        
+        <div class="card" style="text-align: center;">
+          <div style="font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px;">Attention Shield Active</div>
+
+          <!-- Animated Progress Ring -->
+          <div class="timer-ring-container">
+            <svg class="timer-ring-svg" viewBox="0 0 180 180">
+              <circle class="timer-circle-bg" cx="90" cy="90" r="80"></circle>
+              <circle id="timer-progress-circle" class="timer-circle-progress" cx="90" cy="90" r="80"></circle>
+            </svg>
+            <div class="timer-display-content">
+              <div id="timer-display" class="timer-time">25:00</div>
+              <div id="timer-tag-label" class="timer-tag">Deep Work</div>
+            </div>
+          </div>
+
+          <!-- Preset Duration Buttons -->
+          <div class="pill-group">
+            <button class="pill-btn active" onclick="setTimerDuration(15, this)">15m</button>
+            <button class="pill-btn" onclick="setTimerDuration(25, this)">25m</button>
+            <button class="pill-btn" onclick="setTimerDuration(45, this)">45m</button>
+            <button class="pill-btn" onclick="setTimerDuration(60, this)">60m</button>
+          </div>
+
+          <!-- Action Buttons -->
+          <div style="display: flex; gap: 10px; justify-content: center; margin-top: 14px;">
+            <button id="btn-timer-toggle" class="btn-action" onclick="toggleTimer()">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              <span>Start Session</span>
+            </button>
+            <button class="btn-action btn-secondary" onclick="resetTimer()">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- AMBIENT SOUND SYNTHESIZER -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/></svg>
+              Ambient Focus Sound Generator
+            </div>
+          </div>
+          <p style="font-size: 11px; color: var(--text-muted); margin-bottom: 10px;">Generated offline via Web Audio API synthesizer</p>
+          <div class="pill-group" style="justify-content: flex-start;">
+            <button id="sound-rain" class="pill-btn" onclick="toggleAmbientSound('rain')">🌧️ Rain</button>
+            <button id="sound-binaural" class="pill-btn" onclick="toggleAmbientSound('binaural')">🧠 432Hz Binaural</button>
+            <button id="sound-white" class="pill-btn" onclick="toggleAmbientSound('white')">📻 White Noise</button>
+          </div>
+        </div>
+
+        <!-- QUICK METRICS -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+          <div class="card" style="margin-bottom: 0;">
+            <div style="font-size: 11px; color: var(--text-muted);">Today Focus</div>
+            <div style="font-size: 22px; font-weight: 800; color: #fff; margin-top: 4px;"><span id="stat-minutes">45</span>m</div>
+          </div>
+          <div class="card" style="margin-bottom: 0;">
+            <div style="font-size: 11px; color: var(--text-muted);">Shorts Blocked</div>
+            <div style="font-size: 22px; font-weight: 800; color: var(--accent); margin-top: 4px;"><span id="stat-blocked">32</span></div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- TAB 2: BLOCKS & SHIELD -->
+      <section id="tab-blocks" class="tab-view">
+        <div style="margin-bottom: 12px; font-size: 16px; font-weight: 800; color: #fff;">Protection & Feed Lockers</div>
+
+        <!-- ACCORDION 1: SECURITY & STRICT PROTECTION -->
+        <div class="accordion open">
+          <div class="accordion-header" onclick="toggleAccordion(this)">
+            <span style="font-size: 13px; font-weight: 700; color: var(--warning); display: flex; align-items: center; gap: 8px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              1. Security & Strict Protection
+            </span>
+            <span style="font-size: 11px; color: var(--text-muted);">▼</span>
+          </div>
+          <div class="accordion-body">
+            <div class="toggle-row">
+              <div class="toggle-info">
+                <div class="toggle-title">Strict Unblock Protection</div>
+                <div class="toggle-desc">Prevents stopping active sessions early</div>
+              </div>
+              <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+            </div>
+            <div class="toggle-row">
+              <div class="toggle-info">
+                <div class="toggle-title">Emergency Override PIN</div>
+                <div class="toggle-desc">Requires 4-digit master passcode</div>
+              </div>
+              <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+            </div>
+            <div class="toggle-row">
+              <div class="toggle-info">
+                <div class="toggle-title">Uninstall Guard</div>
+                <div class="toggle-desc">Prevents deleting app during focus time</div>
+              </div>
+              <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+            </div>
+          </div>
+        </div>
+
+        <!-- ACCORDION 2: AI & INTELLIGENT GUARD -->
+        <div class="accordion">
+          <div class="accordion-header" onclick="toggleAccordion(this)">
+            <span style="font-size: 13px; font-weight: 700; color: var(--accent-light); display: flex; align-items: center; gap: 8px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10H12V2z"/><path d="M12 12 2.1 10.5"/><path d="M12 12l4.3 8.6"/></svg>
+              2. AI & Intelligent Guard
+            </span>
+            <span style="font-size: 11px; color: var(--text-muted);">▼</span>
+          </div>
+          <div class="accordion-body">
+            <div class="toggle-row">
+              <div class="toggle-info">
+                <div class="toggle-title">Smart Intent Validator</div>
+                <div class="toggle-desc">Asks purpose before opening social apps</div>
+              </div>
+              <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+            </div>
+            <div class="toggle-row">
+              <div class="toggle-info">
+                <div class="toggle-title">Breathing Pause Guard</div>
+                <div class="toggle-desc">Forces 7-second calm breath before unblocking</div>
+              </div>
+              <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+            </div>
+          </div>
+        </div>
+
+        <!-- ACCORDION 3: FEED & APP LOCKERS -->
+        <div class="accordion">
+          <div class="accordion-header" onclick="toggleAccordion(this)">
+            <span style="font-size: 13px; font-weight: 700; color: var(--pink); display: flex; align-items: center; gap: 8px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+              3. App & Shorts Feed Lockers
+            </span>
+            <span style="font-size: 11px; color: var(--text-muted);">▼</span>
+          </div>
+          <div class="accordion-body">
+            <div class="toggle-row">
+              <div class="toggle-info">
+                <div class="toggle-title">YouTube Shorts Blocker</div>
+                <div class="toggle-desc">Blocks infinite doom-scroll reel tab</div>
+              </div>
+              <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+            </div>
+            <div class="toggle-row">
+              <div class="toggle-info">
+                <div class="toggle-title">Instagram Reels Blocker</div>
+                <div class="toggle-desc">Filters explore & video feeds</div>
+              </div>
+              <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+            </div>
+            <div class="toggle-row">
+              <div class="toggle-info">
+                <div class="toggle-title">TikTok & Snapchat</div>
+                <div class="toggle-desc">Full social app lock</div>
+              </div>
+              <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+            </div>
+          </div>
+        </div>
+
+        <!-- SIMULATE BLOCK OVERLAY BUTTON -->
+        <button class="btn-action" style="width: 100%; margin-top: 10px; justify-content: center; background: var(--danger); color: #fff;" onclick="triggerBlockSimulation()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+          Test Block Screen Overlay
+        </button>
+      </section>
+
+      <!-- TAB 3: MODES -->
+      <section id="tab-modes" class="tab-view">
+        <div style="margin-bottom: 12px; font-size: 16px; font-weight: 800; color: #fff;">Protection Modes</div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title" style="color: #60a5fa;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10H12V2z"/></svg>
+              Kids Protection Mode
+            </div>
+          </div>
+          <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px;">Enforces safe content filters, eye protection tint, and math puzzle gate for unlocking.</p>
+          <div style="display: flex; gap: 8px;">
+            <button class="btn-action" style="flex: 1; font-size: 12px; padding: 10px; justify-content: center;" onclick="startKidsMode()">
+              Enable Kids Mode
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title" style="color: var(--danger);">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              Exam & Extreme Lockdown
+            </div>
+          </div>
+          <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px;">Completely locks all distracting apps for 2 to 8 hours with zero emergency bypasses.</p>
+          <button class="btn-action btn-secondary" style="width: 100%; justify-content: center;" onclick="alert('Extreme Lockdown session configured.')">Configure Exam Mode</button>
+        </div>
+      </section>
+
+      <!-- TAB 4: ZEN BUDDY -->
+      <section id="tab-buddy" class="tab-view">
+        <div style="margin-bottom: 12px; font-size: 16px; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 8px;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.5"><path d="M12 2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2 2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M9 13v2"/><path d="M15 13v2"/></svg>
+          Zen Companion (Offline AI)
+        </div>
+
+        <div class="card">
+          <div id="chat-box" class="chat-box">
+            <div class="chat-msg bot">
+              👋 Greetings! I am your local Zen Companion. How can I help you stay focused today?
+            </div>
+          </div>
+
+          <!-- Quick Prompts -->
+          <div class="pill-group" style="justify-content: flex-start; margin-bottom: 10px;">
+            <button class="pill-btn" onclick="sendQuickChat('Give me a 2-minute focus tip')">⚡ Focus Tip</button>
+            <button class="pill-btn" onclick="sendQuickChat('How do I beat urge to check phone?')">📱 Beat Phone Urge</button>
+            <button class="pill-btn" onclick="sendQuickChat('Explain Pomodoro technique')">⏱️ Pomodoro Rule</button>
+          </div>
+
+          <div class="chat-input-row">
+            <input id="chat-input" type="text" class="input-text" placeholder="Ask Zen AI for focus help..." onkeydown="if(event.key==='Enter') sendChatMessage()">
+            <button class="btn-action" style="padding: 10px 16px;" onclick="sendChatMessage()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: GROW -->
+      <section id="tab-grow" class="tab-view">
+        <div style="margin-bottom: 12px; font-size: 16px; font-weight: 800; color: #fff;">Zen Forest & Achievements</div>
+
+        <div class="card garden-stage">
+          <div style="font-size: 12px; font-weight: 700; color: var(--accent); text-transform: uppercase;">Current Garden Growth</div>
+          
+          <div class="tree-svg">
+            <svg viewBox="0 0 100 100" width="100%" height="100%">
+              <path d="M50 85 L50 45" stroke="#854d0e" stroke-width="6" stroke-linecap="round"/>
+              <circle cx="50" cy="40" r="22" fill="#10b981" opacity="0.8"/>
+              <circle cx="38" cy="46" r="16" fill="#34d399" opacity="0.9"/>
+              <circle cx="62" cy="46" r="16" fill="#059669" opacity="0.9"/>
+              <circle cx="50" cy="28" r="16" fill="#6ee7b7"/>
+            </svg>
+          </div>
+
+          <div style="font-size: 16px; font-weight: 800; color: #fff;">Flourishing Zen Tree</div>
+          <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">Level 3 • 180 Total Focus Minutes</div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">7-Day Consistency Tracker</div>
+          </div>
+          <div style="display: flex; justify-content: space-between; text-align: center;">
+            <div><div style="width:32px;height:32px;border-radius:50%;background:var(--accent);color:#000;display:flex;align-items:center;justify-content:center;font-weight:800;margin:0 auto 4px;">✓</div><span style="font-size:10px;color:var(--text-muted)">Mon</span></div>
+            <div><div style="width:32px;height:32px;border-radius:50%;background:var(--accent);color:#000;display:flex;align-items:center;justify-content:center;font-weight:800;margin:0 auto 4px;">✓</div><span style="font-size:10px;color:var(--text-muted)">Tue</span></div>
+            <div><div style="width:32px;height:32px;border-radius:50%;background:var(--accent);color:#000;display:flex;align-items:center;justify-content:center;font-weight:800;margin:0 auto 4px;">✓</div><span style="font-size:10px;color:var(--text-muted)">Wed</span></div>
+            <div><div style="width:32px;height:32px;border-radius:50%;background:var(--accent);color:#000;display:flex;align-items:center;justify-content:center;font-weight:800;margin:0 auto 4px;">✓</div><span style="font-size:10px;color:var(--text-muted)">Thu</span></div>
+            <div><div style="width:32px;height:32px;border-radius:50%;background:var(--accent);color:#000;display:flex;align-items:center;justify-content:center;font-weight:800;margin:0 auto 4px;">✓</div><span style="font-size:10px;color:var(--text-muted)">Fri</span></div>
+            <div><div style="width:32px;height:32px;border-radius:50%;background:var(--bg-input);color:var(--text-muted);display:flex;align-items:center;justify-content:center;font-weight:800;margin:0 auto 4px;">•</div><span style="font-size:10px;color:var(--text-muted)">Sat</span></div>
+            <div><div style="width:32px;height:32px;border-radius:50%;background:var(--bg-input);color:var(--text-muted);display:flex;align-items:center;justify-content:center;font-weight:800;margin:0 auto 4px;">•</div><span style="font-size:10px;color:var(--text-muted)">Sun</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 6: SETTINGS -->
+      <section id="tab-settings" class="tab-view">
+        <div style="margin-bottom: 12px; font-size: 16px; font-weight: 800; color: #fff;">Settings & Offline Package</div>
+
+        <!-- ACCENT THEME COLOR -->
+        <div class="card">
+          <div class="card-title" style="margin-bottom: 10px;">Accent Theme Color</div>
+          <div style="display: flex; gap: 12px; justify-content: flex-start;">
+            <div class="color-swatch active" style="background: #10b981;" onclick="setThemeAccent('#10b981', 'rgba(16,185,129,0.25)', this)"></div>
+            <div class="color-swatch" style="background: #6366f1;" onclick="setThemeAccent('#6366f1', 'rgba(99,102,241,0.25)', this)"></div>
+            <div class="color-swatch" style="background: #06b6d4;" onclick="setThemeAccent('#06b6d4', 'rgba(6,182,212,0.25)', this)"></div>
+            <div class="color-swatch" style="background: #f43f5e;" onclick="setThemeAccent('#f43f5e', 'rgba(244,63,94,0.25)', this)"></div>
+            <div class="color-swatch" style="background: #f59e0b;" onclick="setThemeAccent('#f59e0b', 'rgba(245,158,11,0.25)', this)"></div>
+            <div class="color-swatch" style="background: #8b5cf6;" onclick="setThemeAccent('#8b5cf6', 'rgba(139,92,246,0.25)', this)"></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- BOTTOM NAVIGATION BAR -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" onclick="switchTab('home', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Home
+      </button>
+      <button class="nav-btn" onclick="switchTab('blocks', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Shield
+      </button>
+      <button class="nav-btn" onclick="switchTab('modes', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        Modes
+      </button>
+      <button class="nav-btn" onclick="switchTab('buddy', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M9 13v2"/><path d="M15 13v2"/></svg>
+        Zen AI
+      </button>
+      <button class="nav-btn" onclick="switchTab('grow', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        Grow
+      </button>
+      <button class="nav-btn" onclick="switchTab('settings', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Settings
+      </button>
+    </nav>
+
+  </div>
+
+  <!-- BLOCK OVERLAY MODAL -->
+  <div id="block-modal" class="modal-overlay">
+    <div class="modal-content">
+      <div style="width:48px;height:48px;border-radius:50%;background:rgba(244,63,94,0.15);color:var(--danger);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+      </div>
+      <h3 style="font-size: 18px; font-weight: 800; color: #fff;">Distraction Blocked!</h3>
+      <p style="font-size: 12px; color: var(--text-muted); margin: 6px 0 16px;">Social Feed / Shorts access is currently restricted during Focus Mode.</p>
+      
+      <div style="margin-bottom: 16px;">
+        <input id="pin-input" type="password" maxlength="4" class="input-text" style="text-align: center; font-size: 20px; letter-spacing: 6px;" placeholder="• • • •">
+      </div>
+
+      <div style="display: flex; gap: 8px;">
+        <button class="btn-action btn-secondary" style="flex: 1;" onclick="closeBlockModal()">Back to Focus</button>
+        <button class="btn-action" style="flex: 1; background: var(--danger); color: #fff;" onclick="checkPinAndDismiss()">Bypass PIN</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+
+</body>
+</html>

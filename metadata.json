@@ -1,0 +1,6 @@
+{
+  "name": "ZenFocus",
+  "description": "Digital detox and attention protection app with selective app blocking, screen time analytics, focus modes, AI ZenBuddy, and multi-language support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
